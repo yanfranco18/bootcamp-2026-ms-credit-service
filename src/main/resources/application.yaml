@@ -1,0 +1,34 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: credit-service
+  data:
+    mongodb:
+      # Conexión al puerto 27019 definido en Docker
+      uri: mongodb://admin:password123@localhost:27019/credit_db?authSource=admin
+
+  jackson:
+    serialization:
+      # Para que las fechas se muestren en formato ISO-8601 (legible)
+      write-dates-as-timestamps: false
+
+# URLs de los otros microservicios para WebClient
+application:
+  services:
+    customer-url: http://localhost:8080/api/v1/customers
+    account-url: http://localhost:8081/api/v1/accounts
+
+logging:
+  level:
+    root: INFO
+    bootcamp.micro.credit_service: DEBUG
+    org.springframework.data.mongodb.core.ReactiveMongoTemplate: DEBUG
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method # Ordena los endpoints por método (GET, POST, etc.)
+  api-docs:
+    path: /v3/api-docs
